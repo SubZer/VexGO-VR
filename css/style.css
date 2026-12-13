@@ -65,7 +65,7 @@ main{flex:1;display:flex;min-height:0;position:relative}#code{flex:1;position:re
  .logo,#toggle,#sub .tab{display:none}
  .tb{font-size:0;gap:0;min-width:40px;padding:6px 4px}.tb .ic{width:26px;height:26px}
  #sub{height:44px;padding:0 8px}#mtabs{display:flex}
- #split{display:none}#code{min-width:0}
+  #split{display:none}#code{min-width:0;z-index:0}
  #pg{position:absolute;inset:0;width:auto!important;min-width:0;z-index:10}
  body:not(.v-pg) #pg{visibility:hidden}
  #pgbar{gap:6px;padding:0 6px;overflow-x:auto}#pgbar>b{display:none}
