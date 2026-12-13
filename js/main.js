@@ -81,7 +81,9 @@ const R={ink(){if(!sim.pen)return;const m=new THREE.Mesh(new THREE.CylinderGeome
  dist(){for(let d=0;d<200;d+=1){const x=sim.x+Math.sin(sim.h)*((ROB.eyeF??ROB.r)+d),z=sim.z-Math.cos(sim.h)*((ROB.eyeF??ROB.r)+d);if(Math.abs(x)>F.w/2||Math.abs(z)>F.d/2)return d;for(const o of sim.objs)if(o!==sim.held&&Math.hypot(o.x-x,o.z-z)<o.s/2)return d}return 200},
  bump(){return sim.bump},heading(){return((sim.h*180/Math.PI)%360+360)%360},
  eye(){for(let d=0;d<8;d+=1){const x=sim.x+Math.sin(sim.h)*((ROB.eyeF??ROB.r)+d),z=sim.z-Math.cos(sim.h)*((ROB.eyeF??ROB.r)+d);for(const o of sim.objs)if(Math.hypot(o.x-x,o.z-z)<o.s/2)return o.t.split('-')[1]}return'none'}};
- R.canTurn=h=>!botHit(sim.x,sim.z,h)||botHit(sim.x,sim.z,sim.h);   // xoay sang hướng h có bị quệt góc vào tường không
+  R.canTurn=h=>{if(!botHit(sim.x,sim.z,h)||botHit(sim.x,sim.z,sim.h))return true;   // quệt tường thì xe bị đẩy nhích ra
+  for(let d=.25;d<=6;d+=.25)for(let i=0;i<16;i++){const a=i*Math.PI/8,x=sim.x+Math.cos(a)*d,z=sim.z+Math.sin(a)*d;if(!botHit(x,z,h)){sim.x=x;sim.z=z;return true}}
+  return false};
  installExtra({R,S:()=>sim,ROB:()=>ROB,hit,anim,frame,THREE,field:()=>fieldG,F:()=>F});
  installClaw({R,S:()=>sim,ROB:()=>ROB,anim,rig:()=>jaws});
  function update(dt){R.updateClaw(dt);if(sim.drv){const d=.25*sim.sp*dt*sim.drv,nx=sim.x+Math.sin(sim.h)*d,nz=sim.z-Math.cos(sim.h)*d;if(hit(nx,nz)){sim.drv=0;sim.bump=true}else{sim.x=nx;sim.z=nz;sim.bump=false;R.ink()}}if(sim.spin){const nh=sim.h+sim.spin*1.2*sim.ts*dt*Math.PI/180;if(R.canTurn(nh))sim.h=nh;else{sim.spin=0;sim.bump=true}}botG.position.set(sim.x,0,sim.z);botG.rotation.y=-sim.h;if(armG)armG.rotation.x=THREE.MathUtils.degToRad(sim.arm-90)*-1;
