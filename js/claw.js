@@ -63,7 +63,7 @@ export function installClaw({R,S,ROB,anim,rig}){
   if(m.run)step(m.run*m.vel*SPEED*dt);
   if(m.hold){if(s.held!==m.hold.o)m.hold=null;else{const c=Math.cos(s.h),n=Math.sin(s.h),z=m.hold.z;m.hold.o.x=s.x-z*n;m.hold.o.z=s.z+z*c;m.hold.o.mesh.rotation.y=-s.h}}
   for(const j of rig()||[])j.p.rotation.y=j.side*m.pos*D2R
-  window.__claw={pos:m.pos,jaws:(rig()||[]).length};
+  // window.__claw={pos:m.pos,jaws:(rig()||[]).length};
 };
   
 }

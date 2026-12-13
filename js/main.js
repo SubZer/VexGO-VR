@@ -48,7 +48,12 @@ function buildField(){if(fieldG)scene.remove(fieldG);fieldG=new THREE.Group();
  for(const[x,z,w,d]of[[0,-F.d/2,F.w,2],[0,F.d/2,F.w,2],[-F.w/2,0,2,F.d],[F.w/2,0,2,F.d]]){const wl=new THREE.Mesh(new THREE.BoxGeometry(w,6,d),new THREE.MeshStandardMaterial({color:0x5a6b85}));wl.position.set(x,3,z);fieldG.add(wl)}}
  scene.add(fieldG);fieldG.trail=new THREE.Group();fieldG.add(fieldG.trail);fieldG.objs=new THREE.Group();fieldG.add(fieldG.objs);sim.objs.forEach(o=>{o.mesh=meshOf(o);fieldG.objs.add(o.mesh)})}
 function buildBot(){if(botG)scene.remove(botG);const m=ROB.build();botG=m.g;armG=m.arm;mag=m.mag;wheelsInfo=m.wheels||null;jaws=m.jaws||null;if(m.pending){const r0=ROB;m.pending.then(()=>{if(ROB===r0){buildBot();mkWs()}}).catch(e=>{$('console').textContent+='Không tải được mô hình: '+e+'\n'})}botG.traverse(m=>{if(m.isMesh)m.castShadow=true});scene.add(botG)}
-function reset(){$('console').textContent='';sim={objs:FIELDS_cur().objs.map(o=>({...o,s:SIZE[o.t.split('-')[0]]})),x:START.x,z:START.z,h:START.h,arm:90,held:null,mag:false,stop:false,bump:false,drv:0,spin:0,pen:false,pc:'#000000',sp:100,ts:100};F=FIELDS_cur();if(F.pending){const f0=F;F.pending.then(()=>{if(F===f0)reset()})}ROB=ROBOTS[$('robot').value];buildField();buildBot()}
+function halt(){RUN++;running=false;
+ if(sim){sim.stop=true;sim.drv=0;sim.spin=0;sim.ledBtn={};if(sim.mot)sim.mot.run=0}
+ for(const m of Object.values(ROB?.ledMeshes||{}))m.userData.set(null);   // tắt đèn LED
+ document.querySelectorAll('#ledbtns .on').forEach(b=>b.classList.remove('on'))}
+
+ function reset(){halt();$('console').textContent='';sim={objs:FIELDS_cur().objs.map(o=>({...o,s:SIZE[o.t.split('-')[0]]})),x:START.x,z:START.z,h:START.h,arm:90,held:null,mag:false,stop:false,bump:false,drv:0,spin:0,pen:false,pc:'#000000',sp:100,ts:100};F=FIELDS_cur();if(F.pending){const f0=F;F.pending.then(()=>{if(F===f0)reset()})}ROB=ROBOTS[$('robot').value];buildField();buildBot()}
 const FIELDS_cur=()=>FIELDS[$('field').value];
 function freeSpot(o,x,z){const k=o.s/2;if(Math.abs(x)>F.w/2-k||Math.abs(z)>F.d/2-k)return false;if(F.grid&&gridHit(F.grid,x,z,k))return false;
  for(const q of sim.objs)if(q!==o&&q!==sim.held&&Math.hypot(q.x-x,q.z-z)<k+q.s/2)return false;return true}
@@ -132,7 +137,7 @@ for(const[k,v]of Object.entries(ROBOTS))$('robot').add(new Option(v.name,k));
 for(const[k,v]of Object.entries(FIELDS))$('field').add(new Option(v.name,k));
 function mkWs(){setDevices(ROBOTS[$('robot').value]);const xml=ws?Blockly.serialization.workspaces.save(ws):null;if(ws)ws.dispose();const tb=toolbox(ROBOTS[$('robot').value].devices);ws=Blockly.inject('blockly',{renderer:'zelos',theme:VEXTHEME,zoom:{controls:false,startScale:.75,wheel:true},trashcan:false,toolbox:tb});window.__ws=ws;ws.registerButtonCallback('CREATE_VAR',b=>Blockly.Variables.createVariableButtonHandler(b.getTargetWorkspace()));ws.createVariable('myVariable',null,'v_my');ws.getToolbox().getToolboxItems().forEach((it,i)=>{const d=it.getDiv&&it.getDiv();if(d&&tb.contents[i])d.style.setProperty('--c',tb.contents[i].colour)});if(!xml){const h=ws.newBlock('go_start');h.initSvg();h.render();h.moveBy(80,60)}if(xml)try{Blockly.serialization.workspaces.load(xml,ws)}catch(e){}}
 $('robot').onchange=async()=>{const rb=ROBOTS[$('robot').value];try{if(rb.load)await rb.load()}catch(e){}setDevices(rb);mkWs();reset()};$('field').onchange=()=>{const f=FIELDS[$('field').value],s=f.start;START=s?{x:s.x,z:s.z,h:(s.h||0)*Math.PI/180}:{x:0,z:0,h:0};running=false;
- if(f.robot&&ROBOTS[f.robot]&&$('robot').value!==f.robot){$('robot').value=f.robot;$('robot').dispatchEvent(new Event('change'))}else reset()};$('reset').onclick=()=>{running=false;reset()};$('stop').onclick=()=>{RUN++;running=false;sim.stop=true;sim.drv=0;sim.spin=0};
+ if(f.robot&&ROBOTS[f.robot]&&$('robot').value!==f.robot){$('robot').value=f.robot;$('robot').dispatchEvent(new Event('change'))}else reset()};$('reset').onclick=()=>{running=false;reset()};$('stop').onclick=halt;
 $('run').onclick=async()=>{RUN++;sim.stop=true;await frame();reset();running=true;const id=RUN,code=genProgram(ws),Rr=new Proxy(R,{get:(t,k)=>{const v=t[k];return typeof v==='function'?(...a)=>{if(id!==RUN)throw'stop';return v.apply(t,a)}:v}});try{await new(Object.getPrototypeOf(async function(){}).constructor)('R',code)(Rr)}catch(e){if(e!=='stop')console.error(e)}};
 const rotBot=a=>{if(running)return;const nh=sim.h+a*Math.PI/180;if(R.canTurn(nh))sim.h=START.h=nh};   // xoay xe tại chỗ trước khi chạy
 for(const[id,a]of[['rotL',-15],['rotR',15]]){const b=$(id);if(b)b.onclick=()=>rotBot(a)}
