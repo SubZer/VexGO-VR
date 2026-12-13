@@ -1,0 +1,4 @@
+Thêm linh kiện mới exportLib()-dán vào console
+
+Xóa linh kiện có sẵn Object.keys(meta).filter(n=>/field/i.test(n)) lấy tên linh kiện
+meta['VEX_GO_Field_Tile_Colored'].locked=false; rmPart('VEX_GO_Field_Tile_Colored') xóa

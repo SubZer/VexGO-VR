@@ -1,0 +1,25 @@
+{
+ "name": "S-B12-arm",
+ "desc": "",
+ "robot": "eyemag",
+ "start": {
+  "x": -21.3,
+  "z": 23.8,
+  "h": 0
+ },
+ "objs": [
+  {
+   "t": "disc-red",
+   "x": -21.9,
+   "z": -21.2
+  },
+  {
+   "t": "disc-blue",
+   "x": -8,
+   "z": -21.4
+  }
+ ],
+ "model": "fields/s-b12-arm-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

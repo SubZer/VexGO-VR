@@ -1,0 +1,28 @@
+{
+ "_ghi_chu": "Đoán theo ảnh thu nhỏ trong parts.vexlib, CẦN XÁC NHẬN trước khi dùng làm vai trò thiết bị",
+ "brain": [
+  "269-6685-000 FOR RELEASE"
+ ],
+ "motor": [
+  "269-6687-000 FOR RELEASE"
+ ],
+ "eye": [
+  "269-6690-000 TO RELEASE"
+ ],
+ "chua_ro": [
+  "269-6686-000 FOR RELEASE",
+  "269-6696-000 FOR RELEASE",
+  "269-6702-000 TO RELEASE",
+  "269-6695-000 FOR RELEASE"
+ ],
+ "wheel": [
+  "228-2500-143",
+  "228-2500-1383",
+  "228-2500-1384",
+  "228-2500-154",
+  "228-2500-207"
+ ],
+ "claw": [
+  "228-4035-000"
+ ]
+}

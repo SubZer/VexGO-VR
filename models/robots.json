@@ -1,0 +1,5 @@
+[
+ {"id": "sensing", "name": "Xe cảm biến mắt phía trước", "desc": "Xe cảm biến mắt phía trước.", "url": "models/vexgo-sensingV2.glb"},
+ {"id": "eyemag", "name": "Xe mắt dưới-nam châm-LED Bumper", "desc": "Xe mắt dưới-nam châm-LED Bumper.", "url": "models/vexgo-eye+electromagnetV2.glb"},
+ {"id": "Car-arm", "name": "Xe kẹp gắp-LedBumper", "desc": "Xe kẹp gắp-LedBumper.", "url": "models/vexgo-arm.glb"}
+]
