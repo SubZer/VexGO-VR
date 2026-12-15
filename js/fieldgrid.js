@@ -5,7 +5,7 @@ export const COLOR_NAMES=[null,'red','green','blue','yellow'];
 export function nameColor(r,g,b){
  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(mx<50||d/(mx||1)<.35)return 0;   // đen, trắng, xám = không màu
  let h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;
- return h<20||h>=340?1:h>=90&&h<170?2:h>=190&&h<260?3:h>=40&&h<75?4:0;
+ return h<20||h>=340?1:h>=75&&h<170?2:h>=190&&h<260?3:h>=40&&h<75?4:0;
 }
 export function buildGrid(pos,cols,maxCells=320){
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;

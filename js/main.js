@@ -34,7 +34,18 @@ function meshOf(o){const[k,c]=o.t.split('-'),s=SIZE[k];
  const m=new THREE.Mesh(k=='cube'?new THREE.BoxGeometry(s,s,s):new THREE.CylinderGeometry(s/2,s/2,1,24),new THREE.MeshStandardMaterial({color:COLORS[c]}));m.castShadow=true;m.position.set(o.x,k=='cube'?s/2:.5,o.z);return m}
 import('three/addons/loaders/GLTFLoader.js').then(({GLTFLoader})=>{const ld=new GLTFLoader();
  for(const col of ['red','green','blue'])ld.loadAsync(`models/${col}.glb`).then(g=>{
-    if(col==='green')g.scene.traverse(n=>{if(n.isMesh)[].concat(n.material).forEach(m=>{if(m.color&&m.color.g>.5&&m.color.b<.1)m.color.set(COLORS.green)})});
+   if (col === 'green') {
+  g.scene.traverse(n => {
+    if (n.isMesh) {
+      [].concat(n.material).forEach(m => {
+        // Kiểm tra kênh xanh lá trội hơn hẳn kênh xanh dương và không phải màu xám/trắng
+        if (m.color && m.color.g > 0.2 && m.color.g > m.color.b * 1.5 && m.color.b < 0.25) {
+          m.color.set(COLORS.green);
+        }
+      });
+    }
+  });
+}
   const src=g.scene,root=new THREE.Group(),V=()=>new THREE.Vector3();root.add(src);
   let sz=new THREE.Box3().setFromObject(src).getSize(V());
   if(sz.z<sz.y&&sz.z<=sz.x)src.rotation.x=-Math.PI/2;else if(sz.x<sz.y&&sz.x<sz.z)src.rotation.z=Math.PI/2;   // trục mỏng nhất = trục đứng
