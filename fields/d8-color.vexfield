@@ -1,0 +1,14 @@
+{
+ "name": "D8.Color",
+ "desc": "",
+ "robot": "eye-led",
+ "start": {
+  "x": -29.5,
+  "z": 0,
+  "h": 90
+ },
+ "objs": [],
+ "model": "fields/d8-color-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

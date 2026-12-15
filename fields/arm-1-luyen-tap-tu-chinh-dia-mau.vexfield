@@ -1,0 +1,25 @@
+{
+ "name": "ARM-1(Luyện tập-tự chỉnh đĩa màu)",
+ "desc": "",
+ "robot": "eyemag",
+ "start": {
+  "x": -22.1,
+  "z": 22.3,
+  "h": 0
+ },
+ "objs": [
+  {
+   "t": "disc-red",
+   "x": -22.2,
+   "z": -22.2
+  },
+  {
+   "t": "disc-blue",
+   "x": -7.8,
+   "z": -22.1
+  }
+ ],
+ "model": "fields/arm-1-luyen-tap-tu-chinh-dia-mau-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

@@ -1,0 +1,25 @@
+{
+ "name": "D2.Block",
+ "desc": "",
+ "robot": "eyemag",
+ "start": {
+  "x": -30.3,
+  "z": 35.5,
+  "h": 0
+ },
+ "objs": [
+  {
+   "t": "disc-red",
+   "x": -30.2,
+   "z": -29.9
+  },
+  {
+   "t": "disc-green",
+   "x": 0.1,
+   "z": -30.2
+  }
+ ],
+ "model": "fields/d2-block-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

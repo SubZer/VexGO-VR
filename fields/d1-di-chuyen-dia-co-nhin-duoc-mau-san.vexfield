@@ -1,0 +1,60 @@
+{
+ "name": "D1.Di chuyển đĩa(có nhìn được màu sân)",
+ "desc": "",
+ "robot": "eyemag",
+ "start": {
+  "x": 0.2,
+  "z": 65.2,
+  "h": 0
+ },
+ "objs": [
+  {
+   "t": "disc-red",
+   "x": -0.3,
+   "z": -60.7
+  },
+  {
+   "t": "disc-red",
+   "x": 0,
+   "z": -30.7
+  },
+  {
+   "t": "disc-red",
+   "x": 0.1,
+   "z": -0.4
+  },
+  {
+   "t": "disc-green",
+   "x": 60.6,
+   "z": -60.7
+  },
+  {
+   "t": "disc-green",
+   "x": 60.7,
+   "z": -30.9
+  },
+  {
+   "t": "disc-green",
+   "x": 60.7,
+   "z": 0.4
+  },
+  {
+   "t": "disc-blue",
+   "x": -60.8,
+   "z": -61.2
+  },
+  {
+   "t": "disc-blue",
+   "x": -60.9,
+   "z": -30.7
+  },
+  {
+   "t": "disc-blue",
+   "x": -61,
+   "z": -0.4
+  }
+ ],
+ "model": "fields/d1-di-chuyen-dia-co-nhin-duoc-mau-san-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

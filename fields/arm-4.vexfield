@@ -1,0 +1,14 @@
+{
+ "name": "ARM-4",
+ "desc": "",
+ "robot": "eyemag",
+ "start": {
+  "x": -47.2,
+  "z": -30.3,
+  "h": 90
+ },
+ "objs": [],
+ "model": "fields/arm-4-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

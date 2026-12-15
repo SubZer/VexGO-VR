@@ -1,0 +1,25 @@
+{
+ "name": "D6.Vận chuyển hàng",
+ "desc": "",
+ "robot": "eyemag",
+ "start": {
+  "x": -30.1,
+  "z": 0.1,
+  "h": 90
+ },
+ "objs": [
+  {
+   "t": "disc-blue",
+   "x": -30.3,
+   "z": 30.3
+  },
+  {
+   "t": "disc-red",
+   "x": -30.1,
+   "z": -30.6
+  }
+ ],
+ "model": "fields/d6-van-chuyen-hang-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

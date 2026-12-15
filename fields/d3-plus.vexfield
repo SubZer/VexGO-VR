@@ -1,0 +1,25 @@
+{
+ "name": "D3. plus",
+ "desc": "",
+ "robot": "eyemag",
+ "start": {
+  "x": 0,
+  "z": 0,
+  "h": 0
+ },
+ "objs": [
+  {
+   "t": "disc-red",
+   "x": -30.1,
+   "z": 0
+  },
+  {
+   "t": "disc-green",
+   "x": 30.6,
+   "z": -0.1
+  }
+ ],
+ "model": "fields/d3-plus-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

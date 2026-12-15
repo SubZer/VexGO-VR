@@ -1,0 +1,14 @@
+{
+ "name": "D5.Mê Cung",
+ "desc": "",
+ "robot": "sensing",
+ "start": {
+  "x": 15.3,
+  "z": 106.8,
+  "h": 0
+ },
+ "objs": [],
+ "model": "fields/d5-maze-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

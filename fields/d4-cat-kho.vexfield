@@ -1,0 +1,30 @@
+{
+ "name": "D4.Cất kho",
+ "desc": "",
+ "robot": "Car-arm",
+ "start": {
+  "x": -75.9,
+  "z": -59.4,
+  "h": 180
+ },
+ "objs": [
+  {
+   "t": "cube-red",
+   "x": 45.5,
+   "z": -60.7
+  },
+  {
+   "t": "cube-green",
+   "x": 76.3,
+   "z": -60.9
+  },
+  {
+   "t": "cube-blue",
+   "x": 76.3,
+   "z": 60.5
+  }
+ ],
+ "model": "fields/d4-cat-kho-san.glb",
+ "unit": "mm",
+ "up": "z"
+}

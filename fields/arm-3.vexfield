@@ -1,25 +1,25 @@
 {
- "name": "S-B12-arm",
+ "name": "ARM-3",
  "desc": "",
  "robot": "eyemag",
  "start": {
-  "x": -21.3,
-  "z": 23.8,
-  "h": 0
+  "x": -23.3,
+  "z": 22,
+  "h": 90
  },
  "objs": [
   {
    "t": "disc-red",
-   "x": -21.9,
-   "z": -21.2
+   "x": 22.1,
+   "z": -21.9
   },
   {
    "t": "disc-blue",
-   "x": -8,
-   "z": -21.4
+   "x": 22.2,
+   "z": -8.2
   }
  ],
- "model": "fields/s-b12-arm-san.glb",
+ "model": "fields/arm-3-san.glb",
  "unit": "mm",
  "up": "z"
 }
