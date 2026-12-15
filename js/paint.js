@@ -6,8 +6,8 @@ const CI=13,CO=133.05;   // mép trong / ngoài của ô xám (mm, tính từ t�
 
 function mesh(p,i){
   const line=p.t=='l',w=line?Math.hypot(p.x2-p.x1,p.y2-p.y1)+p.w:p.s,h=line?p.w:p.s;
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.2),new THREE.MeshStandardMaterial({color:p.col,roughness:.8}));
-  m.position.set(line?(p.x1+p.x2)/2:p.x,line?(p.y1+p.y2)/2:p.y,p.z+i*.002);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.2),new THREE.MeshStandardMaterial({color:p.col,roughness:.8,transparent:true,opacity:.8,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  m.position.set(line?(p.x1+p.x2)/2:p.x,line?(p.y1+p.y2)/2:p.y,p.z+i*.02);
   if(line)m.rotation.z=Math.atan2(p.y2-p.y1,p.x2-p.x1);
   return m;
 }

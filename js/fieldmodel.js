@@ -17,7 +17,7 @@ export async function parseField(data,unit,up){
  if(!pos.length)throw new Error('File không có hình 3D');
  const grid=buildGrid(new Float32Array(pos),new Uint8Array(cols));
  const model=new THREE.Group();model.add(scene);model.scale.setScalar(k);model.position.set(-cx,-grid.floor,-cz);   // mặt sàn về y=0, tâm sân về (0,0)
- model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+ model.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true}});
  return{model,grid,w:grid.w,d:grid.d,unit:u,up:axis};
 }
 export async function importField(file,unit,up){
